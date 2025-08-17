@@ -32,7 +32,7 @@ def select():
 
 
 def add():
-    listbox.insert(END, entry_box.get)
+    listbox.insert(END, entry_box.get())
     #listbox.insert(listbox.size(), entry_box.get) menos claro y seguro
     listbox.config(height=listbox.size())
 
@@ -40,8 +40,11 @@ def delete():
     for index in reversed(listbox.curselection()): #como los índices al eliminar de atrás para adelante, los elimino de adelante para atrás, entonces no pasa nada.
                                                    #ej: elimino 1,2,4 -> de atrás para adelante al eliminar 1, el antiguo 2 se transforma en 1. Si elimino del último indice al primero, elimino el 4, luego el 2 y luego el 1.
         listbox.delete(index)
+        
     listbox.config(height=listbox.size())
 
+label = Label(window, text="Choose metals for a sword")
+label.pack()
 listbox = Listbox(window, 
                   bg="#4D5352",
                   fg="#E4DDD9",

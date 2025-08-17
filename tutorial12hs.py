@@ -917,23 +917,23 @@
 # I/O bound = program/task spends most of it's time waiting for external events (user input, web scraping)
 #              use multithreading
 
-import threading 
-import time 
-
-def eat_breakfast():
-    print("eating breakfast...")
-    time.sleep(3)
-    print("You ate breakfast")
-
-def drink_water():
-    print("Drinking water...")
-    time.sleep(5)
-    print("You drank water")
-
-def study():
-    print("Studying!")
-    time.sleep(6)
-    print("You finished studying")
+#import threading 
+#import time 
+#
+#def eat_breakfast():
+#    print("eating breakfast...")
+#    time.sleep(3)
+#    print("You ate breakfast")
+#
+#def drink_water():
+#    print("Drinking water...")
+#    time.sleep(5)
+#    print("You drank water")
+#
+#def study():
+#    print("Studying!")
+#    time.sleep(6)
+#    print("You finished studying")
 
 # secuencialmente:
 # eat_breakfast()
@@ -996,51 +996,51 @@ def study():
 #  running tasks in parallel on different CPU cores, bypasses GIL used for threading
 #  Better for CPU bound tasks (heavy CPU usage)
 
-from multiprocessing import Process, cpu_count
-import time
+#from multiprocessing import Process, cpu_count
+#import time
+#
+#def counter(num):
+#    count = 0
+#    while count < num:
+#        count += 1
 
-def counter(num):
-    count = 0
-    while count < num:
-        count += 1
 
-
-def main():
-    start = time.perf_counter()
-
-    print(cpu_count())
-
-    a = Process(target = counter, args = (100000000,))
-    b = Process(target = counter, args = (100000000,))
-    c = Process(target = counter, args = (100000000,))
-    d = Process(target = counter, args = (100000000,))
-    e = Process(target = counter, args = (100000000,))
-    f = Process(target = counter, args = (100000000,))
-    g = Process(target = counter, args = (100000000,))
-    h = Process(target = counter, args = (100000000,))
-     
-    
-    a.start()
-    b.start()
-    c.start()
-    d.start()
-    e.start()
-    f.start()
-    g.start()
-    h.start()
-
-    a.join() 
-    b.join()
-    c.join()
-    d.join()
-    e.join()
-    f.join()
-    g.join()
-    h.join() #como tengo 4 procesadores y 8 procesos, el SO los alterna y distribuye en los 4 nucleos disponibles. Eso hace que tarde aproximadamente el doble de tiempo.
-
-    end = time.perf_counter()
-    print("finished in", round(end-start,2) , "seconds")
-
-if __name__ == '__main__': #necesario si estoy en windows. Si creamos un child process, va a copiar el modulo pero no lo ejecutará
-   main()
+#def main():
+#    start = time.perf_counter()
+#
+#    print(cpu_count())
+#
+#    a = Process(target = counter, args = (100000000,))
+#    b = Process(target = counter, args = (100000000,))
+#    c = Process(target = counter, args = (100000000,))
+#    d = Process(target = counter, args = (100000000,))
+#    e = Process(target = counter, args = (100000000,))
+#    f = Process(target = counter, args = (100000000,))
+#    g = Process(target = counter, args = (100000000,))
+#    h = Process(target = counter, args = (100000000,))
+#     
+#    
+#    a.start()
+#    b.start()
+#    c.start()
+#    d.start()
+#    e.start()
+#    f.start()
+#    g.start()
+#    h.start()
+#
+#    a.join() 
+#    b.join()
+#    c.join()
+#    d.join()
+#    e.join()
+#    f.join()
+#    g.join()
+#    h.join() #como tengo 4 procesadores y 8 procesos, el SO los alterna y distribuye en los 4 nucleos disponibles. Eso hace que tarde aproximadamente el doble de tiempo.
+#
+#    end = time.perf_counter()
+#    print("finished in", round(end-start,2) , "seconds")
+#
+#if __name__ == '__main__': #necesario si estoy en windows. Si creamos un child process, va a copiar el modulo pero no lo ejecutará
+#   main()
 

@@ -46,10 +46,12 @@ scale.set((scale['from']+scale['to'])/2) #posiciona slider en el medio.
 #from es el valor inicial, to es el valor final, suma a+b/2 y obtiene el promedio entre los 2.
 scale.pack()
 
+scale_end = Label(window, image=hot_image, bg="#204050")
+scale_end.pack(
 
+)
 button = Button(window, text='submit',
                 command=submit,
-                image=hot_image,
                 compound="top",
                 fg = "#DF4F11",
                 bg = "#204050"
